@@ -1,0 +1,324 @@
+/* ================= ROOT THEME ================= */
+:root {
+  --primary: #ff7a00;
+  --primary-glow: rgba(255, 122, 0, 0.35);
+  --bg: #070707;
+  --card: rgba(17, 17, 17, 0.75);
+  --text: #ffffff;
+  --muted: #b5b5b5;
+  --border: rgba(255, 122, 0, 0.15);
+}
+
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: radial-gradient(circle at top, #111 0%, var(--bg) 60%);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ================= NAV ================= */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 14px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  z-index: 1000;
+}
+
+nav h2 {
+  color: var(--primary);
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 18px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--primary);
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: var(--primary);
+}
+
+nav ul li a:hover::after {
+  width: 100%;
+}
+
+nav > a {
+  background: linear-gradient(135deg, var(--primary), #ffb347);
+  padding: 9px 16px;
+  border-radius: 8px;
+  color: black;
+  font-weight: bold;
+  box-shadow: 0 0 20px var(--primary-glow);
+  transition: 0.3s;
+}
+
+nav > a:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px var(--primary-glow);
+}
+
+/* ================= HERO ================= */
+header {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+header img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.25) contrast(1.1);
+}
+
+header div {
+  position: relative;
+  max-width: 750px;
+  z-index: 2;
+  animation: fadeUp 1.2s ease;
+}
+
+header h1 {
+  font-size: 48px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+header p {
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+/* ================= BUTTON SYSTEM ================= */
+a {
+  text-decoration: none;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), #ffb347);
+  color: #000;
+  box-shadow: 0 0 18px var(--primary-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 28px var(--primary-glow);
+}
+
+.btn-outline {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: black;
+}
+
+/* ================= SECTIONS ================= */
+section {
+  padding: 90px 8%;
+}
+
+section h2 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 18px;
+  position: relative;
+}
+
+section h2::after {
+  content: "";
+  width: 60px;
+  height: 3px;
+  background: var(--primary);
+  display: block;
+  margin: 10px auto;
+  border-radius: 10px;
+}
+
+section p {
+  text-align: center;
+  color: var(--muted);
+  max-width: 700px;
+  margin: auto;
+}
+
+/* ================= GLASS CARDS ================= */
+article {
+  background: var(--card);
+  backdrop-filter: blur(12px);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: 0.4s ease;
+}
+
+article:hover {
+  transform: translateY(-12px);
+  border-color: var(--primary);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+
+article img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+/* ================= SERVICES GRID ================= */
+#services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+/* ================= PROCESS ================= */
+ol {
+  max-width: 650px;
+  margin: auto;
+}
+
+ol li {
+  margin: 12px 0;
+  padding: 12px;
+  border-left: 3px solid var(--primary);
+  background: rgba(255,255,255,0.02);
+  border-radius: 6px;
+}
+
+/* ================= PORTFOLIO ================= */
+#work img {
+  width: 280px;
+  margin: 10px;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+#work img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* ================= CTA SECTIONS ================= */
+section:nth-of-type(5),
+section:nth-of-type(8) {
+  background: radial-gradient(circle, #111, #000);
+  text-align: center;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ================= PARTNERS ================= */
+#partners img {
+  margin: 18px;
+  filter: grayscale(100%);
+  transition: 0.3s;
+  opacity: 0.7;
+}
+
+#partners img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* ================= SOCIAL ================= */
+section img {
+  margin: 10px;
+  transition: 0.3s;
+}
+
+section img:hover {
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 10px var(--primary));
+}
+
+/* ================= FOOTER ================= */
+footer {
+  background: #000;
+  text-align: center;
+  padding: 45px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= SCROLL REVEAL ================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
